@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import com.qualcomm.robotcore.hardware.DistanceSensor;
@@ -27,6 +28,7 @@ public class onecontroller_drive extends OpMode
 
     private DcMotor pollen_shooter;
     private DcMotor nectar_shooter;
+    private VoltageSensor voltageSensor;
 
     private boolean lastXState = false;
     private boolean nectarGateOpen = false;
@@ -61,6 +63,13 @@ public class onecontroller_drive extends OpMode
         nectar_shooter = hardwareMap.get(DcMotor.class, "nectar_shooter");
         pollen_shooter = hardwareMap.get(DcMotor.class, "pollen_shooter");
 
+        try {
+            voltageSensor = hardwareMap.voltageSensor.iterator().next();
+        } catch (Exception e) {
+            voltageSensor = null;
+        }
+
+
         // setting direction of motors
         right_back_motor.setDirection(DcMotor.Direction.REVERSE);
         right_front_motor.setDirection(DcMotor.Direction.REVERSE);
@@ -78,17 +87,19 @@ public class onecontroller_drive extends OpMode
     public void loop()
     {
         // this is for driving
-        double px = gamepad1.left_stick_x;
-        double py = gamepad1.left_stick_y;
-        double rx = -gamepad1.right_stick_x;
+        double px = gamepad2.left_stick_x;
+        double py = gamepad2.left_stick_y;
+
+        double rx = -gamepad2.right_stick_x;
         // this is for intake and outtake
-        double rt = gamepad1.right_trigger;
-        double lt = gamepad1.left_trigger;
+        double lt = gamepad2.left_trigger;
+        double rt = gamepad2.right_trigger;
+        //these are the servos
         //pollen gate is gamepad2y
         //nectar gate is gamepad2x
         // these are the shooters
-        boolean ps = gamepad1.left_bumper;
-        boolean ns = gamepad1.right_bumper;
+        boolean ps = gamepad2.left_bumper;
+        boolean ns = gamepad2.right_bumper;
 
         // this is driving
         left_front_motor.setPower(py + px +rx);
@@ -100,11 +111,13 @@ public class onecontroller_drive extends OpMode
         // this is for intaking
         if (rt > 0.5)
         {
+            telemetry.addData("Intake: ", "intake");
 //           right_intake_motor.setPower(-1);
             left_intake_motor.setPower(-1);
         }
         else
         {
+            telemetry.addData("Intake: ", "stop");
 //            right_intake_motor.setPower(0);
             left_intake_motor.setPower(0);
         }
@@ -113,19 +126,21 @@ public class onecontroller_drive extends OpMode
         // this is for outake
         if (lt > 0.5)
         {
+            telemetry.addData("Intake: ", "reverse");
 //            right_intake_motor.setDirection(DcMotor.Direction.REVERSE);
-            left_intake_motor.setDirection(DcMotorSimple.Direction.FORWARD);
+//            left_intake_motor.setDirection(DcMotorSimple.Direction.FORWARD);
 //            right_intake_motor.setPower(1);
             left_intake_motor.setPower(1);
         }
         else
         {
+            telemetry.addData("Intake: ", "stop");
 //            right_intake_motor.setPower(0);
             left_intake_motor.setPower(0);
         }
 
         //pollen gate
-        boolean currentYState = gamepad2.y;
+        boolean currentYState = gamepad2.x;
         if (currentYState && !lastYState) {
             pollenGateOpen = !pollenGateOpen;
             pollenTimer.reset();
@@ -143,7 +158,7 @@ public class onecontroller_drive extends OpMode
         }
 
         //nectar gate
-        boolean currentXState = gamepad2.x;
+        boolean currentXState = gamepad2.y;
         if (currentXState && !lastXState) {
             nectarGateOpen = !nectarGateOpen;
             nectarTimer.reset();
@@ -164,8 +179,19 @@ public class onecontroller_drive extends OpMode
 
 
         // this is for the shooters
-        pollen_shooter.setPower(ps ? 1.0 : 0.0);
-        nectar_shooter.setPower(ns ? -1.0 : 0.0);
+        // Pollen shooter (uses encoder at 0.75 speed)
+        pollen_shooter.setPower(ps ? .93 : 0.0);
+
+
+        // Nectar shooter (unencoded, uses voltage compensation for consistency at full speed)
+        double baseNectarPower = ns ? -.97 : 0.0;
+        if (voltageSensor != null && baseNectarPower != 0.0) {
+            double voltageScale = 13.0 / voltageSensor.getVoltage();
+            nectar_shooter.setPower(baseNectarPower * voltageScale);
+        } else {
+            nectar_shooter.setPower(baseNectarPower);
+        }
+
 
         // - DISTANCE SENSOR (LiDAR)
 //        double distanceInches = distanceSensor.getDistance(DistanceUnit.INCH);
@@ -190,4 +216,3 @@ public class onecontroller_drive extends OpMode
 
     }
 }
-

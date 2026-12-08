@@ -36,7 +36,7 @@ public class park_auto extends LinearOpMode {
         if (opModeIsActive()) {
             // Low power (25%) prevents wheel spin and keeps the stop crisp
             // Flip to -0.25 if it drives backward
-            driveForward(0.25);
+            driveForward(0.3);
 
             // Start at 650ms (0.65 seconds) to crawl ~6-8 inches over the 1" tape.
             // Adjust by 50ms increments until your bumper/chassis sits cleanly past the tape.
