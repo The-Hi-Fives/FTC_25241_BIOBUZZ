@@ -3,25 +3,19 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import com.qualcomm.robotcore.hardware.DistanceSensor;
-
-
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-
 @TeleOp()
-public class Robot_sensors extends OpMode
+public class robot_sensors extends OpMode
 {
     private limelight vision;
     private DcMotor left_front_motor;
     private DcMotor right_front_motor;
     private DcMotor left_back_motor;
     private DcMotor right_back_motor;
-//    private DcMotor right_intake_motor;
+    //    private DcMotor right_intake_motor;
     private DcMotor left_intake_motor;
     private CRServo nectar_gate_servo;
     private CRServo pollen_gate_servo;
@@ -113,7 +107,7 @@ public class Robot_sensors extends OpMode
         {
             telemetry.addData("Intake: ", "intake");
 //           right_intake_motor.setPower(-1);
-           left_intake_motor.setPower(-1);
+            left_intake_motor.setPower(-1);
         }
         else
         {
@@ -149,7 +143,7 @@ public class Robot_sensors extends OpMode
         lastYState = currentYState;
 
         if (pollenMoving) {
-            if (pollenTimer.seconds() < 0.2) {
+            if (pollenTimer.seconds() < 0.65) {
                 pollen_gate_servo.setPower(pollenGateOpen ? 0.2 : -0.2);
             } else {
                 pollen_gate_servo.setPower(0.0);
