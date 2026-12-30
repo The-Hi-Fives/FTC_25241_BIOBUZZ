@@ -3,14 +3,20 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import com.qualcomm.robotcore.hardware.DistanceSensor;
+
+
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+
 @TeleOp()
 public class robot_sensors extends OpMode
 {
-    private limelight vision;
+//    private limelight vision;
     private DcMotor left_front_motor;
     private DcMotor right_front_motor;
     private DcMotor left_back_motor;
@@ -19,6 +25,7 @@ public class robot_sensors extends OpMode
     private DcMotor left_intake_motor;
     private CRServo nectar_gate_servo;
     private CRServo pollen_gate_servo;
+    private CRServo flower_descore;
 
     private DcMotor pollen_shooter;
     private DcMotor nectar_shooter;
@@ -34,6 +41,10 @@ public class robot_sensors extends OpMode
     private ElapsedTime pollenTimer = new ElapsedTime();
     private boolean pollenMoving = false;
 
+    private boolean lastAState = false;
+    private ElapsedTime descoreTimer = new ElapsedTime();
+    private boolean descoreOpening = false;
+    private boolean descoreClosing = false;
 
     // sensors and camera
 //    private DistanceSensor distanceSensor;
@@ -44,8 +55,8 @@ public class robot_sensors extends OpMode
     @Override
     public void init()
     {
-        vision = new limelight(hardwareMap);
-        // tekking the robot what is plugged into what
+//        vision = new limelight(hardwareMap);
+        // telling the robot what is plugged into what
         left_front_motor =hardwareMap.get(DcMotor.class, "left_front_motor");
         right_front_motor =hardwareMap.get(DcMotor.class, "right_front_motor");
         left_back_motor =hardwareMap.get(DcMotor.class, "left_back_motor");
@@ -54,10 +65,21 @@ public class robot_sensors extends OpMode
         left_intake_motor = hardwareMap.get(DcMotor.class, "left_intake_motor");
         nectar_gate_servo = hardwareMap.get(CRServo.class, "nectar_servo");
         pollen_gate_servo = hardwareMap.get(CRServo.class, "pollen_servo");
+        flower_descore = hardwareMap.get(CRServo.class, "pollen_descore");
+        flower_descore.setPower(0.0);
         nectar_shooter = hardwareMap.get(DcMotor.class, "nectar_shooter");
         pollen_shooter = hardwareMap.get(DcMotor.class, "pollen_shooter");
 
-        try {
+
+        try
+
+
+
+
+
+
+
+        {
             voltageSensor = hardwareMap.voltageSensor.iterator().next();
         } catch (Exception e) {
             voltageSensor = null;
@@ -143,7 +165,7 @@ public class robot_sensors extends OpMode
         lastYState = currentYState;
 
         if (pollenMoving) {
-            if (pollenTimer.seconds() < 0.65) {
+            if (pollenTimer.seconds() < 0.7) {
                 pollen_gate_servo.setPower(pollenGateOpen ? 0.2 : -0.2);
             } else {
                 pollen_gate_servo.setPower(0.0);
@@ -161,14 +183,37 @@ public class robot_sensors extends OpMode
         lastXState = currentXState;
 
         if (nectarMoving) {
-            if (nectarTimer.seconds() < 0.3) {
+            if (nectarTimer.seconds() < 0.7) {
                 nectar_gate_servo.setPower(nectarGateOpen ? 0.3 : -0.3);
             } else {
                 nectar_gate_servo.setPower(0.0);
                 nectarMoving = false;
             }
         }
+        //pollen_descore: press gamepad2.a to open for 0.5s, then close for 0.5s
+        boolean currentAState = gamepad2.a;
+        if (currentAState && !lastAState && !descoreOpening && !descoreClosing) {
+            descoreTimer.reset();
+            descoreOpening = true;
+        }
+        lastAState = currentAState;
 
+        if (descoreOpening) {
+            if (descoreTimer.seconds() < 0.5) {
+                flower_descore.setPower(-0.3);
+            } else {
+                descoreOpening = false;
+                descoreClosing = true;
+                descoreTimer.reset();
+            }
+        } else if (descoreClosing) {
+            if (descoreTimer.seconds() < 0.5) {
+                flower_descore.setPower(0.3);
+            } else {
+                flower_descore.setPower(0.0);
+                descoreClosing = false;
+            }
+        }
 
 
 
@@ -191,22 +236,21 @@ public class robot_sensors extends OpMode
 //        double distanceInches = distanceSensor.getDistance(DistanceUnit.INCH);
 //        telemetry.addData("LiDAR Distance (in)", "%.2f", distanceInches);
         //limelight
-        if (vision.hasTarget()) {
-            double tx = vision.getTx();
-            double ty = vision.getTy();
-            double ta = vision.getTa();
-            telemetry.addData("Limelight Target", "Found");
-            telemetry.addData("TX (Horizontal)", "%.2f", tx);
-            telemetry.addData("TY (Vertical)", "%.2f", ty);
-            telemetry.addData("TA (Area)", "%.2f", ta);
-            if (gamepad2.a) {
-                telemetry.addData("Auto-Aim", "Active (Holding Gamepad 2 A)");
-            }
-        } else {
-            telemetry.addData("Limelight Target", "Searching...");
-        }
-        telemetry.update();
-
+//        if (vision.hasTarget()) {
+//            double tx = vision.getTx();
+//            double ty = vision.getTy();
+//            double ta = vision.getTa();
+//            telemetry.addData("Limelight Target", "Found");
+//            telemetry.addData("TX (Horizontal)", "%.2f", tx);
+//            telemetry.addData("TY (Vertical)", "%.2f", ty);
+//            telemetry.addData("TA (Area)", "%.2f", ta);
+//            if (gamepad2.a) {
+//                telemetry.addData("Auto-Aim", "Active (Holding Gamepad 2 A)");
+//            }
+//        } else {
+//            telemetry.addData("Limelight Target", "Searching...");
+//        }
+//        telemetry.update();
 
     }
 }

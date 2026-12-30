@@ -17,7 +17,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 @TeleOp()
 public class Robot extends OpMode
 {
-    private limelight vision;
+//    private limelight vision;
     private DcMotor left_front_motor;
     private DcMotor right_front_motor;
     private DcMotor left_back_motor;
@@ -53,19 +53,19 @@ public class Robot extends OpMode
     @Override
     public void init()
     {
-        vision = new limelight(hardwareMap);
-        // tekking the robot what is plugged into what
-        left_front_motor =hardwareMap.get(DcMotor.class, "left_front_motor");
-        right_front_motor =hardwareMap.get(DcMotor.class, "right_front_motor");
-        left_back_motor =hardwareMap.get(DcMotor.class, "left_back_motor");
-        right_back_motor =hardwareMap.get(DcMotor.class, "right_back_motor");
-//        right_intake_motor = hardwareMap.get(DcMotor.class, "right_intake_motor");
-        left_intake_motor = hardwareMap.get(DcMotor.class, "left_intake_motor");
-//        nectar_gate_servo = hardwareMap.get(CRServo.class, "nectar_servo");
-//        pollen_gate_servo = hardwareMap.get(CRServo.class, "pollen_servo");
-        nectar_gate_servo = hardwareMap.get(Servo.class, "nectar_servo)");
-        nectar_shooter = hardwareMap.get(DcMotor.class, "nectar_shooter");
-        pollen_shooter = hardwareMap.get(DcMotor.class, "pollen_shooter");
+//        vision = new limelight(hardwareMap);
+//        // tekking the robot what is plugged into what
+//        left_front_motor =hardwareMap.get(DcMotor.class, "left_front_motor");
+//        right_front_motor =hardwareMap.get(DcMotor.class, "right_front_motor");
+//        left_back_motor =hardwareMap.get(DcMotor.class, "left_back_motor");
+//        right_back_motor =hardwareMap.get(DcMotor.class, "right_back_motor");
+////        right_intake_motor = hardwareMap.get(DcMotor.class, "right_intake_motor");
+//        left_intake_motor = hardwareMap.get(DcMotor.class, "left_intake_motor");
+////        nectar_gate_servo = hardwareMap.get(CRServo.class, "nectar_servo");
+////        pollen_gate_servo = hardwareMap.get(CRServo.class, "pollen_servo");
+//        nectar_gate_servo = hardwareMap.get(Servo.class, "nectar_servo)");
+//        nectar_shooter = hardwareMap.get(DcMotor.class, "nectar_shooter");
+//        pollen_shooter = hardwareMap.get(DcMotor.class, "pollen_shooter");
 
         try {
             voltageSensor = hardwareMap.voltageSensor.iterator().next();
@@ -202,22 +202,22 @@ public class Robot extends OpMode
 //        double distanceInches = distanceSensor.getDistance(DistanceUnit.INCH);
 //        telemetry.addData("LiDAR Distance (in)", "%.2f", distanceInches);
         //limelight
-        if (vision.hasTarget()) {
-            double tx = vision.getTx();
-            double ty = vision.getTy();
-            double ta = vision.getTa();
-            telemetry.addData("Limelight Target", "Found");
-            telemetry.addData("TX (Horizontal)", "%.2f", tx);
-            telemetry.addData("TY (Vertical)", "%.2f", ty);
-            telemetry.addData("TA (Area)", "%.2f", ta);
-            if (gamepad2.a) {
-                telemetry.addData("Auto-Aim", "Active (Holding Gamepad 2 A)");
-            }
-        } else {
-            telemetry.addData("Limelight Target", "Searching...");
-        }
-        telemetry.update();
-
+//        if (vision.hasTarget()) {
+//            double tx = vision.getTx();
+//            double ty = vision.getTy();
+//            double ta = vision.getTa();
+//            telemetry.addData("Limelight Target", "Found");
+//            telemetry.addData("TX (Horizontal)", "%.2f", tx);
+//            telemetry.addData("TY (Vertical)", "%.2f", ty);
+//            telemetry.addData("TA (Area)", "%.2f", ta);
+//            if (gamepad2.a) {
+//                telemetry.addData("Auto-Aim", "Active (Holding Gamepad 2 A)");
+//            }
+//        } else {
+//            telemetry.addData("Limelight Target", "Searching...");
+//        }
+//        telemetry.update();
+//
 
     }
 }
