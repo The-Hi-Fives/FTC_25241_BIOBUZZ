@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 @Autonomous(name = "shoot_move_auto")
-public class shoot_move_auto extends LinearOpMode {
+public class shoot_move_auto1 extends LinearOpMode {
 
     private DcMotor left_front_motor;
     private DcMotor right_front_motor;

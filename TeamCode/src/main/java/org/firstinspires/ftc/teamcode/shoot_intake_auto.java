@@ -8,7 +8,6 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 @Autonomous(name = "shoot_park_auto")
 public class shoot_intake_auto extends LinearOpMode {
-
     private DcMotor left_front_motor;
     private DcMotor right_front_motor;
     private DcMotor left_back_motor;
