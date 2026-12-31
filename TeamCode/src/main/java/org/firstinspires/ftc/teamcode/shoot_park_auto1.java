@@ -48,7 +48,7 @@ public class shoot_park_auto1 extends LinearOpMode {
             telemetry.addData("Step", "1. Shooting pollen");
             telemetry.update();
             pollen_shooter.setPower(0.93);
-            sleep(1200); // Adjust spin-up / shot time as needed
+            sleep(1000); // Adjust spin-up / shot time as needed
 
             // 2. Open the pollen gate (matches your 0.65s / 0.2 power timing)
             telemetry.addData("Step", "2. Opening pollen gate");
@@ -85,11 +85,11 @@ public class shoot_park_auto1 extends LinearOpMode {
             }
             pollen_gate_servo.setPower(0.0);
 
-            //6
+            //6 drive to intake
             telemetry.addData("Step", "12c. Driving backward (repeat Step 3)");
             telemetry.update();
             setDrivePower(0.35);
-            sleep(2100);
+            sleep(2000);
             setDrivePower(0.0);
 
             // 7. Turn 90 degrees before step
