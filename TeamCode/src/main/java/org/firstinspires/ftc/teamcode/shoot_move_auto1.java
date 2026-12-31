@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-@Autonomous(name = "shoot_move_auto")
+@Autonomous(name = "shoot_move_auto1")
 public class shoot_move_auto1 extends LinearOpMode {
 
     private DcMotor left_front_motor;
